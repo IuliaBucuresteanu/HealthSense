@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../static/style2.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/react@16/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@16/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  </head>
+  <body>
+    <div class="dashboard">
+      <span class="title">Dosarul electronic al pacientului</span>
+      <div
+        id="theme-toggle"
+        style="
+          position: absolute;
+          right: 20px;
+          top: 15px;
+          font-size: 14px;
+          padding: 1px 5px;
+          background-color: white;
+          border: 1px solid black;
+          border-radius: 10px;
+          color: red;
+        "
+      >
+        Theme toggle
+      </div>
+      <div class="dashboard-container">
+        <div class="patient-info">
+          <div class="patient-photo">
+            <img
+              src="https://img.freepik.com/free-photo/close-up-confident-corporate-woman-professional-entrepreneur-smiling-cross-arms-chest-smiling-enthusiastic-standing-white-background_1258-85600.jpg"
+            />
+          </div>
+          <div class="patient-info-data">
+            <span>Doctor</span>
+            <span
+              >Spitalul Clinic de Psihiatrie „Profesor Doctor Alexandru
+              Obregia”</span
+            >
+          </div>
+          <div class="patient-affection">
+            <span>Pacient 1</span>
+          </div>
+        </div>
+        <div class="dash-info">
+          <input
+            placeholder="Search simptoms"
+            class="disease-search"
+            name="searchSymptoms"
+            id="searchSymptoms"
+          />
+          <div class="diseases-container"></div>
+          <div id="chart-container"></div>
+          <script src="../static/main.ecd98608.js"></script>
+        </div>
+      </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script>
+      $("#searchSymptoms").keyup(function () {
+        var text = $(this).val();
+
+        $.ajax({
+          url: "/search",
+          type: "get",
+          data: { searchSymptoms: text },
+          success: function (response) {
+            console.log(response);
+            $(".diseases-container").html(response);
+          },
+        });
+      });
+    </script>
+    <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      const body = document.body;
+
+      const currentTheme = localStorage.getItem("theme");
+      if (currentTheme === "dark") {
+        body.classList.add("dark-theme");
+      }
+
+      themeToggle.addEventListener("click", () => {
+        body.classList.toggle("dark-theme");
+
+        // Salvare preferință în localStorage
+        if (body.classList.contains("dark-theme")) {
+          localStorage.setItem("theme", "dark");
+          themeToggle.textContent = "Light Mode";
+        } else {
+          localStorage.setItem("theme", "light");
+          themeToggle.textContent = "Dark Mode";
+        }
+      });
+      if (
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+      ) {
+        body.classList.add("dark-theme");
+      }
+    </script>
+    <script
+      data-plugins="transform-es2015-modules-umd"
+      type="text/babel"
+      src="../static//patient-chart.js"
+    ></script>
+  </body>
+</html>
